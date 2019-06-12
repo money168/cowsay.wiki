@@ -40,3 +40,6 @@ annsible web -b -m service -a "name=httpd state=started"
 ssh servera.example.com "systemctl status httpd"
 
 通過本案例，我們瞭解了 Modules 和 Inventory 的功能。接下來，我將展示 Roles 的功能。
+
+
+https://www.ibm.com/developerworks/cn/opensource/os-using-ansible-for-data-center-it-automation/index.html
