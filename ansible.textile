@@ -1,0 +1,39 @@
+Ansible 的組件
+Ansible 的核心組件包括：Modules、Inventory、Playbook、Roles 和 Plugins。
+
+Modules
+我們在 Linux 上書寫 Shell，需要調用 Linux 作業系統命令，如 ls、mv、chmod 等；在書寫 POJO 時，需要調用 Java 相關 Pattern。
+Linux 系統命令對 Shell 而言和 Java Pattern 對於 POJO 而言，都是被調用的模組。
+Modules 就是使用 Ansible 進行自動化任務時調用的模組。
+在工作方時，Ansible 首先連接（默認通過 SSH）被管理節點（可能是伺服器、公有雲或、網路設備等），
+然後向這些節點推送 Modules、執行這些 Modules，並在完成後刪除 Modules。
+Modules 是 Ansible 的核心資產，有了 Modules，我們才能調用這些 Modules 來完成我們想要執行的自動化任務。
+舉個例子：selinux - Change policy and state of SELinux。
+這個 Module 對的作用是配置配置 SELinux 模式和策略。
+我們可以通過調用這個 Module，來配置 RHEL/CentOS 的 SELinux 模式(eforcing、permissive 或 disabled)。
+目前社區中 Modules 數量非常多、涵蓋範圍非常廣，並且以較快的速度進行增長。
+
+Inventory
+Inventory 是 Ansible 要管理物件的清單。在清單中，還可以配置分組資訊等。舉例如下：
+清單 1. Inventory 示例
+[webservers]
+www1.example.com
+www2.example.com
+ 
+[dbservers]
+db0.example.com
+db1.example.com
+
+如果說 Modules 是我們使用 Ansible 進行自動化任務時調用的模組。那麼 Playbook 就是 Ansible 自動化任務的腳本（YAML 格式）。
+
+Roles
+Roles 是將 Playbook 分成多個檔的主要機制。這簡化了編寫複雜的 Playbook，並使其更易於重用。
+通過 Roles 可以將 Playbook 分解為可重用的元件。
+
+Plugins
+Plugins 是增強 Ansible 核心功能的代碼。Ansible 附帶了許多方便的外掛程式，如果這些外掛程式不夠，我們可以編寫自己的外掛程式。
+Plugins 與 Modules 一起執行 Playbook 任務所需的自動化任務的動作。
+當我們使用 Modules 的時候如果需要調用 Plugins，Action Plugins 預設會被自動執行。
+以上文提到的 Selinux Module 舉例。在書寫 Playbook 是要調用 Selinux Modules，完成對 RHEL/CentOS 的 SElinux 模式的配置，
+這就是一個 Action。這需要 Selinux Modules 調用 Action Plugins 一起完成。
+Plugins 的作用有很多，例如 Cache Plugins 的作用是實現後端緩存機制，允許 Ansible 存儲收集到的 inventory 來源資料。
