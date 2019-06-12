@@ -186,7 +186,7 @@ epel-release
 
 #/bin/mkdir /home/vagrant/.ssh
 #/bin/chmod 700 /home/vagrant/.ssh
-#/bin/echo -e 'ssh-rsa vagrant insecure public key' > /home/vagrant/.ssh/authorized_keys
+#/bin/echo -e 'ssh-rsa xxxxxxxxxx vagrant insecure public key' > /home/vagrant/.ssh/authorized_keys
 #/bin/chown -R vagrant:vagrant /home/vagrant/.ssh
 #/bin/chmod 0400 /home/vagrant/.ssh/*
 
