@@ -37,3 +37,5 @@ Plugins 與 Modules 一起執行 Playbook 任務所需的自動化任務的動�
 以上文提到的 Selinux Module 舉例。在書寫 Playbook 是要調用 Selinux Modules，完成對 RHEL/CentOS 的 SElinux 模式的配置，
 這就是一個 Action。這需要 Selinux Modules 調用 Action Plugins 一起完成。
 Plugins 的作用有很多，例如 Cache Plugins 的作用是實現後端緩存機制，允許 Ansible 存儲收集到的 inventory 來源資料。
+
+https://www.ibm.com/developerworks/cn/opensource/os-using-ansible-for-data-center-it-automation/index.html
