@@ -1,0 +1,54 @@
+JBoss 6.4 升級 JBoss 7.2
+啟動過程產生以下錯誤。
+JVM crashes with error='Cannot allocate memory' (errno=12)
+
+error提供的解決方法。
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 358088704 bytes for committing reserved memory.
+# Possible reasons:
+# The system is out of physical RAM or swap space
+# In 32 bit mode, the process size limit was hit
+# Possible solutions:
+# Reduce memory load on the system
+# Increase physical memory or swap space
+# Check if swap backing store is full
+# Use 64 bit Java on a 64 bit OS
+# Decrease Java heap size (-Xmx/-Xms)
+# Decrease number of Java threads
+# Decrease Java thread stack sizes (-Xss)
+# Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+# Out of Memory Error (os_linux.cpp:2638), pid=25221, tid=0x00007f6ea9d92700
+#
+# JRE version: (8.0_102-b14) (build )
+# Java VM: OpenJDK 64-Bit Server VM (25.102-b14 mixed mode linux-amd64 compressed oops)
+# Core dump written. Default location: /opt/jboss/core or core.25221
+#
+
+vm host的記憶體只有8G, SWAP 4G。
+先調整各個instance的記憶體使用量，再增加swap容量。
+
+使用swapfile，增加swap容量
+#檢查現有swap
+swapon --show
+#輸出結果
+NAME TYPE SIZE USED PRIO
+/dev/dm-1 partition 1.5G 0B -1
+
+#建立swapfile 1G
+fallocate -l 1G /swapfile
+dd if=/dev/zero of=/swapfile bs=1024 count=1048576
+chmod 600 /swapfile
+mkswap /swapfile
+#掛載swapfile
+swapon /swapfile
+#設定開機載入
+vim /etc/fstab
+/swapfile swap swap defaults 0 0
+
+#移除swapfile
+Removing a Swap File
+swapoff -v /swapfile
+rm /swapfile
