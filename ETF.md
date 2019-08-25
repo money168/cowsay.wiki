@@ -4,8 +4,10 @@ https://www.portfoliovisualizer.com/
 美股ETF投資組合歷史回測(Backtest)實戰教學 
 http://hclovenote.blogspot.com/2015/01/etfbacktest-20150111.html
 
-DAGR 標準差、風險度
+DAGR 年化報酬率 
 
+標準差、風險度
+Worst year 年度最大下跌
 MAX Drawdwon 最大跌幅
 
 股票etf
@@ -46,3 +48,7 @@ MAX Drawdwon 最大跌幅
 
 黃金:iau、gld
  
+vbinx
+vfinx
+
+
