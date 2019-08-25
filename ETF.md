@@ -55,4 +55,7 @@ Sharpe Ratio 夏普比率
 vbinx
 vfinx
 
+https://github.com/letylin/pyprogbook
 
+
+http://www.drmaster.com.tw/Bookinfo.asp?BookID=MP21821
