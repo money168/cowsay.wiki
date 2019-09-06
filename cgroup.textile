@@ -9,3 +9,50 @@ Centos
 -v /sys:/sys:ro
 -v /sys/fs/cgroup:/sys/fs/cgroup:ro
 -v /var/run:/var/run:rw
+
+
+=====
+
+https://docs.docker.com/samples/library/centos/
+Dockerfile for systemd base image
+---
+FROM centos:7
+ENV container docker
+RUN (cd /lib/systemd/system/sysinit.target.wants/; for i in *; do [ $i == \
+systemd-tmpfiles-setup.service ] || rm -f $i; done); \
+rm -f /lib/systemd/system/multi-user.target.wants/*;\
+rm -f /etc/systemd/system/*.wants/*;\
+rm -f /lib/systemd/system/local-fs.target.wants/*; \
+rm -f /lib/systemd/system/sockets.target.wants/*udev*; \
+rm -f /lib/systemd/system/sockets.target.wants/*initctl*; \
+rm -f /lib/systemd/system/basic.target.wants/*;\
+rm -f /lib/systemd/system/anaconda.target.wants/*;
+VOLUME [ "/sys/fs/cgroup" ]
+CMD ["/usr/sbin/init"]
+---
+
+===
+Example systemd enabled app container
+
+Dockerfile
+---
+FROM local/c7-systemd
+RUN yum -y install httpd; yum clean all; systemctl enable httpd.service
+EXPOSE 80
+CMD ["/usr/sbin/init"]
+---
+Build this image:
+docker build --rm -t local/c7-systemd-httpd .
+
+Running a systemd enabled app container
+docker run -ti -v /sys/fs/cgroup:/sys/fs/cgroup:ro -p 80:80 local/c7-systemd-httpd
+
+***if you’re using an Ubuntu host, you will need to add -v /tmp/$(mktemp -d):/run in addition to the cgroups mount.***
+
+
+
+============
+
+https://backreference.org/2013/12/23/diskless-iscsi-boot-with-pxe-howto/
+https://pve.proxmox.com/wiki/Proxmox_ISCSI_installation
+https://github.com/KingBing/blog-src/blob/master/%E4%BD%BF%E7%94%A8%20debootstrap%20%E5%BB%BA%E7%AB%8B%E5%AE%8C%E6%95%B4%E7%9A%84%20Debian%20%E7%B3%BB%E7%B5%B1.org
