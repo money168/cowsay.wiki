@@ -1,0 +1,11 @@
+ubuntu
+
+-v /sys:/sys:ro
+-v /cgroup:/cgroup:ro
+
+
+Centos
+--privileged=true
+-v /sys:/sys:ro
+-v /sys/fs/cgroup:/sys/fs/cgroup:ro
+-v /var/run:/var/run:rw
