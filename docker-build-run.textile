@@ -1,0 +1,43 @@
+### build
+build.sh
+---
+#!/bin/bash
+
+set -e
+set -x
+
+#make build
+#docker build -t test/cdvisor:beta -f $(dirname $0)/Dockerfile .
+
+cat $(dirname $0)/Dockerfile
+---
+
+
+
+
+
+### run
+---
+#!/bin/sh
+docker run \
+  --privileged=true \
+  -d \
+  -p 5432:5432 \
+  -v /home/apadmin/pgdate:/var/lib/postgresql/data \
+  --name=postgres \
+  --hostname=psql02 \
+  centos7-openjdk8 \
+  /usr/sbin/init
+---
+
+---
+docker run \
+  --privileged=true \
+  --detach=true \
+  --volume=/home/apadmin/pgdate:/var/lib/postgresql/data \
+  --publish=5432:5432 \
+  --name=postgres01 \
+  --hostname=psql01 \
+  centos7-openjdk8 \
+  /usr/sbin/init 
+--
