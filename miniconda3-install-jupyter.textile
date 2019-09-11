@@ -27,3 +27,5 @@ echo "conda activate base" >> ~/.bashrc
 rm -rf /opt/conda
 rm -rf ~/miniconda
 rm -rf ~/.condarc ~/.conda ~/.continuum
+
+https://tpu.thinkpower.com.tw/tpu/articleDetails/1302
