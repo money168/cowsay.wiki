@@ -28,4 +28,9 @@ rm -rf /opt/conda
 rm -rf ~/miniconda
 rm -rf ~/.condarc ~/.conda ~/.continuum
 
+https://tpu.thinkpower.com.tw/tpu/articleDetails/1058
 https://tpu.thinkpower.com.tw/tpu/articleDetails/1302
+https://backreference.org/2013/12/23/diskless-iscsi-boot-with-pxe-howto/
+https://5xruby.tw/posts/postal-mail-server/
+https://pve.proxmox.com/wiki/Install_Proxmox_VE_on_Debian_Stretch
+https://www.netadmin.com.tw/netadmin/zh-tw/technology/4F5E8F787FCE491D9F02B1B0A41C341A?page=7
