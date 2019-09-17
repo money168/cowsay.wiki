@@ -3,7 +3,25 @@ with open('STOCK_DAY', 'r') as r:
     data1 = json.load(r)
     data = json.dumps(data1,ensure_ascii=False)
 print(data)
+---
+import numpy as np
+import requests
+import pandas as pd
+import datetime
+import json
+import matplotlib.pyplot as pp
+import time
+import pymysql
+import sqlite3
 
+def connect_mysql():  #連線資料庫
+    global connect, cursor
+    connect = sqlite3.connect('/opt/notebooks/stock.db')
+    cursor = connect.cursor()
+    
+connect_mysql() 
+
+======
 https://sites.google.com/site/zsgititit/home/python-cheng-shi-she-ji/shi-yongpython-zhua-qu-tai-gu-zheng-jiao-suo-mei-ri-gu-jia-zi-liao-chu-cun-daomysql
 
 https://github.com/jang0820/Stock/blob/master/FromTwseToMysql.py
