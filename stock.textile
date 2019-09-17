@@ -21,6 +21,10 @@ def connect_mysql():  #連線資料庫
     
 connect_mysql() 
 
+
+    for date in range(1,10):
+        data = get_stock_history(date, stockno)   
+    print(data)
 ======
 https://sites.google.com/site/zsgititit/home/python-cheng-shi-she-ji/shi-yongpython-zhua-qu-tai-gu-zheng-jiao-suo-mei-ri-gu-jia-zi-liao-chu-cun-daomysql
 
