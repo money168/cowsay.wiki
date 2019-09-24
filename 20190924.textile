@@ -1,0 +1,16 @@
+https://docs.ansible.com/ansible/latest/reference_appendices/faq.html#how-do-i-configure-a-jump-host-to-access-servers-that-i-have-no-direct-access-to
+
+https://medium.com/laraveldojo/follow-geerlingguy-testing-ansible-roles-c9257a8af4ca
+
+https://www.brilliantcode.net/811/centos-7-bitbucket-git/
+
+https://www.brilliantcode.net/789/python3-6-turorial/
+
+
+https://backlog.com/git-tutorial/tw/intro/intro2_4.html
+
+https://health.udn.com/health/story/5977/4061549
+
+https://health.udn.com/health/story/6008/4039523
+
+https://kknews.cc/zh-tw/digital/o8g5aqp.html
