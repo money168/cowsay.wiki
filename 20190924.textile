@@ -14,3 +14,8 @@ https://health.udn.com/health/story/5977/4061549
 https://health.udn.com/health/story/6008/4039523
 
 https://kknews.cc/zh-tw/digital/o8g5aqp.html
+
+https://dev.to/samuyi/how-to-setup-nginx-for-hls-video-streaming-on-centos-7-3jb8
+
+https://docs.unified-streaming.com/tutorials/caching/reverse-proxy.html
+
