@@ -7,3 +7,22 @@ https://github.com/fuyuanli/PVEmanual.tw
 https://becoder.org/cloudflare-api-v4-ddns-script/
 
 https://www.servethehome.com/automating-proxmox-backups-with-pve-zsync/
+
+PostgreSQL
+http://tw.gitbook.net/postgresql/index.html
+
+SonarQube + Jenkins
+https://tpu.thinkpower.com.tw/tpu/articleDetails/563
+
+https://www.hostingdesire.com/learning/sonar/
+
+https://dev.to/mmphego/how-i-configured-sonarqube-for-python-code-analysis-with-jenkins-and-docker-28fm
+
+http://www.5bug.wang/post/76.html
+
+http://www.5bug.wang/post/77.html
+
+https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/
+
+san 
+https://www.flackbox.com/fibre-channel-san-part-3-redundancy-multipathing
