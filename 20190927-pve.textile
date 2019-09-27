@@ -1,0 +1,9 @@
+http://wordpress.npps.tc.edu.tw/wp-content/uploads/2018/03/proxmoxVE.pdf
+
+https://pve.proxmox.com/wiki/ZFS_on_Linux
+
+https://github.com/fuyuanli/PVEmanual.tw
+
+https://becoder.org/cloudflare-api-v4-ddns-script/
+
+https://www.servethehome.com/automating-proxmox-backups-with-pve-zsync/
