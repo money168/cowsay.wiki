@@ -20,5 +20,10 @@ https://wiki.debian.org/ZFS
 
 https://dotfiles.tnetconsulting.net/articles/2016/0327/ubuntu-zfs-native-root.html
 
+Debootstrap
+https://www.ubuntu-tw.org/modules/newbb/viewtopic.php?post_id=349400
 
+https://vesor.wordpress.com/2010/03/10/%E4%BD%BF%E7%94%A8debootstrap-%E5%BB%BA%E7%AB%8B%E4%B8%80%E5%80%8B%E5%9F%BA%E6%9C%AC%E7%9A%84linux-ubuntu%E7%B3%BB%E7%B5%B1%E3%80%82/
+
+https://github.com/KingBing/blog-src/blob/master/%E4%BD%BF%E7%94%A8%20debootstrap%20%E5%BB%BA%E7%AB%8B%E5%AE%8C%E6%95%B4%E7%9A%84%20Debian%20%E7%B3%BB%E7%B5%B1.org
 
