@@ -1,1 +1,58 @@
-111
+set pName=%1
+
+rem Getting time format
+set fTIME=%TIME:~0,2%%TIME:~3,2%
+set s=%fTIME:~0,1%
+
+:s1
+if "%s%" == "1" goto s2
+set sTIME=0%fTIME:~1,3%
+goto end
+
+:s2
+set sTIME=%fTIME%
+goto end
+
+:end
+set s=
+set fTIME=
+
+set sDATE=%DATE:~0,4%%DATE:~5,2%%DATE:~8,2%
+set TIME1=%sDATE%%sTIME%
+
+D:
+cd \scripts\app1\mvPgms
+
+@echo clear > renWAR.cmd
+@echo cd /scripts >> renWAR.cmd
+@echo mv %pName%.war %pName%.%TIME1% >> renWAR.cmd
+@echo exit >> renWAR.cmd
+
+@echo open sftp://user:"password"@xxx.xxx.xxx.xxx > cmd1.dat
+@echo cd /scripts >> cmd1.dat
+@echo put "D:\scripts\tmp\DEV\%pName%.war" >> cmd1.dat
+@echo exit >> cmd1.dat
+
+@echo open sftp://user:"password"@xxx.xxx.xxx.xxx > cmd2.dat
+@echo cd /scripts >> cmd2.dat
+@echo put "D:\scripts\tmp\DEV\%pName%.war" >> cmd2.dat
+@echo exit >> cmd2.dat
+
+@D:\scripts\tools\plink.exe -ssh xxx.xxx.xxx.xxx -l user -pw "password" -m "D:\scripts\app1\mvPgms\renWAR.cmd"
+@D:\scripts\tools\plink.exe -ssh xxx.xxx.xxx.xxx -l user -pw "password" -m "D:\scripts\app1\mvPgms\renWAR.cmd"
+@D:\scripts\tools\winscp.com /log=D:\pg\logs\ftpcmd_%pName%_to_DEV1.log /script=D:\scripts\app1\mvPgms\cmd1.dat
+@D:\scripts\tools\winscp.com /log=D:\pg\logs\ftpcmd_%pName%_to_DEV2.log /script=D:\scripts\app1\mvPgms\cmd2.dat
+
+del /F /Q "D:\scripts\app1\mvPgms\renWAR.cmd"
+del /F /Q "D:\scripts\app1\mvPgms\cmd1.dat"
+del /F /Q "D:\scripts\app1\mvPgms\cmd2.dat"
+
+if EXIST "D:\scripts\tmp\DEV\web.zip" (
+    @echo open sftp://user:"password"@172.22.11.36 > cmd3.dat
+    @echo cd /scripts >> cmd3.dat
+    @echo put "D:\scripts\tmp\DEV\web.zip" >> cmd3.dat
+    @echo exit >> cmd3.dat
+
+    @D:\scripts\tools\winscp.com /log=D:\pg\logs\ftpcmd_%pName%_to_DEV_HTTPD.log /script=D:\scripts\app1\mvPgms\cmd3.dat
+    del /F /Q "D:\scripts\app1\mvPgms\cmd3.dat"
+)
